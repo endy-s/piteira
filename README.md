@@ -13,7 +13,6 @@ Sem build — basta salvar.
 Ao trocar/adicionar fotos, manter o `.m-credit` (seção "Membros") de acordo.
 
 ## TODO (decididos em 2026-07, aguardando material/ação)
-- **Vídeo ao vivo** — maior alavanca de conversão p/ contratantes. Aguardando a banda gravar de novo (troca de baixista em 2026-07).
 - **Depoimentos** — pedir 1 frase p/ Loud Fest, Haoma e Bar do Castelo; adicionar em "Ao Vivo" com faixa de números (shows/cidades).
 - **Agenda / próximos shows** — quando houver datas; fallback "últimos palcos" quando vazia.
 - **Painel Cloudflare (sem código)**: ativar *Web Analytics* e o *managed robots.txt* (bloqueia crawlers de IA; NÃO criar robots.txt no repo — o gerenciado da Cloudflare sobrescreve na borda).

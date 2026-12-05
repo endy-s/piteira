@@ -146,6 +146,8 @@ a{ color:inherit; }
   font-size:clamp(28px,4.4vw,38px); line-height:1.08; margin:6px 0 6px; }
 .show-with{ color:#cfc6dc; }
 .show-with b{ color:var(--cream); }
+.show-with a{ text-decoration-color:var(--purple); text-underline-offset:3px; }
+.show-with a:hover b{ color:var(--green); }
 .show-info{ list-style:none; margin:16px 0 22px; font-size:14px; color:#cfc6dc; }
 .show-info li{ padding:7px 0; border-bottom:1px solid #2a2233; }
 .show-info b{ color:var(--cream); font-weight:700; }

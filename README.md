@@ -12,9 +12,14 @@ Sem build — basta salvar.
 **Crédito de fotos:** as fotos originais dos membros são de @manufaverofoto; a do Pedro e as próximas são de @joao_azuos.
 Ao trocar/adicionar fotos, manter o `.m-credit` (seção "Membros") de acordo.
 
+**Agenda (`#agenda`):** um `<article class="show">` por show aberto ao público, pôster em `assets/shows/AAAA-MM-DD-nome.jpg`,
+e um `<script type="application/ld+json">` com o `MusicEvent` logo abaixo (dados p/ o Google).
+Tudo que tem `data-end` (card, aviso "Próximo show" no hero e o JSON-LD) some sozinho depois da data (`main.js`);
+sem shows futuros, aparece o texto de "últimos palcos". Para um show novo: copiar o bloco, trocar dados/links e o `data-end`
+(fim do show + folga), e atualizar o aviso do hero. Limpar do HTML os shows antigos de vez em quando.
+
 ## TODO (decididos em 2026-07, aguardando material/ação)
 - **Depoimentos** — pedir 1 frase p/ Loud Fest, Haoma e Bar do Castelo; adicionar em "Ao Vivo" com faixa de números (shows/cidades).
-- **Agenda / próximos shows** — quando houver datas; fallback "últimos palcos" quando vazia.
 - **Painel Cloudflare (sem código)**: ativar *Web Analytics* e o *managed robots.txt* (bloqueia crawlers de IA; NÃO criar robots.txt no repo — o gerenciado da Cloudflare sobrescreve na borda).
 
 ## Pré-visualizar localmente

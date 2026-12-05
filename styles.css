@@ -76,6 +76,12 @@ a{ color:inherit; }
   font-style:normal; font-weight:300; font-size:clamp(13px,2.8vw,19px); letter-spacing:.2em; padding:8px 4px 0; margin:14px 0 0; }
 .hero-cta{ position:relative; z-index:2; display:flex; gap:14px; flex-wrap:wrap;
   align-items:center; align-content:center; justify-content:center; margin:auto 0; }
+.hero-next{ display:flex; width:max-content; max-width:100%; align-items:center; gap:8px; margin:18px auto 0;
+  padding:8px 16px; border:1.5px solid var(--green); border-radius:999px; background:rgba(11,10,13,.55);
+  color:var(--cream); text-decoration:none; font-size:13px; letter-spacing:.5px; }
+.hero-next b{ color:var(--green); font-weight:700; }
+.hero-next:hover{ background:var(--green); color:var(--ink); }
+.hero-next:hover b{ color:var(--ink); }
 .btn{ font-weight:700; font-size:14px; letter-spacing:1px; padding:13px 26px; border-radius:6px;
   text-decoration:none; display:inline-block; }
 .btn-solid{ background:var(--purple); color:var(--ink); }
@@ -127,6 +133,31 @@ a{ color:inherit; }
 .set-format{ text-align:center; margin-top:26px; font-size:13px; color:var(--green); letter-spacing:.5px; }
 .spotify-wrap{ margin:30px auto 0; max-width:480px; }
 .btn-center{ display:block; width:max-content; max-width:100%; margin-left:auto; margin-right:auto; }
+
+/* AGENDA */
+.shows{ display:grid; gap:28px; max-width:880px; margin:0 auto; }
+.show{ display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:32px; align-items:center;
+  background:var(--plum); border:2px solid #2a2233; border-radius:12px; padding:22px; }
+.show-poster img{ width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:8px; transition:transform .18s; }
+.show-poster:hover img{ transform:scale(1.02); }
+.section .show-date{ color:var(--green); font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+.show-date b{ font-family:'Playfair Display',Georgia,serif; font-size:46px; color:var(--cream); letter-spacing:0; line-height:1; margin-right:4px; }
+.show-title{ font-family:'Playfair Display',Georgia,serif; font-weight:700; color:var(--purple);
+  font-size:clamp(28px,4.4vw,38px); line-height:1.08; margin:6px 0 6px; }
+.show-with{ color:#cfc6dc; }
+.show-with b{ color:var(--cream); }
+.show-info{ list-style:none; margin:16px 0 22px; font-size:14px; color:#cfc6dc; }
+.show-info li{ padding:7px 0; border-bottom:1px solid #2a2233; }
+.show-info b{ color:var(--cream); font-weight:700; }
+.show-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.show-link{ color:var(--purple); font-size:13px; font-weight:700; letter-spacing:.5px; }
+.show-link:hover{ color:var(--green); }
+.agenda-empty{ max-width:620px; margin:0 auto; text-align:center; color:#cfc6dc; }
+.agenda-empty b{ color:var(--cream); }
+@media (max-width:680px){
+  .show{ grid-template-columns:1fr; gap:18px; padding:16px; }
+  .show-poster{ display:block; max-width:360px; margin:0 auto; }
+}
 
 /* AO VIVO */
 .video-wrap{ margin-top:28px; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }

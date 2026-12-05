@@ -12,6 +12,19 @@ links.querySelectorAll('a').forEach(a =>
   })
 );
 
+// Agenda: tudo com data-end (card do show, aviso no hero, JSON-LD) some depois do show.
+// Sem shows futuros, mostra o texto .agenda-empty.
+const agoraMs = Date.now();
+document.querySelectorAll('[data-end]').forEach(el => {
+  if (Date.parse(el.dataset.end) < agoraMs) el.remove();
+});
+const shows = document.querySelector('.shows');
+if (shows && !shows.querySelector('.show')) {
+  shows.remove();
+  const vazio = document.querySelector('.agenda-empty');
+  if (vazio) vazio.hidden = false;
+}
+
 // Logo roxa enquanto o hero está sob a nav
 const hero = document.getElementById('hero');
 const nav = document.querySelector('.nav');

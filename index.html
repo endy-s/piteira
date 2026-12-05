@@ -85,6 +85,7 @@
   <a href="#top" class="nav-brand" aria-label="Piteira"><span class="nav-logo" aria-hidden="true"></span></a>
   <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
   <nav class="nav-links">
+    <a href="#agenda">Agenda</a>
     <a href="#banda">A Banda</a>
     <a href="#membros">Membros</a>
     <a href="#som">Repertório</a>
@@ -101,6 +102,7 @@
     <div class="hero-overlay container">
       <h1 class="hero-title"><img class="hero-logo" src="assets/img/logo-vertical.png" alt="Piteira"></h1>
       <span class="hero-label">O seu tributo a Pitty de Floripa!</span>
+      <a class="hero-next" href="#agenda" data-end="2026-12-20T04:00:00-03:00">Próximo show <b>19/12 · Admirável Noite</b> →</a>
     </div>
     <div class="hero-cta">
       <a href="#contato" class="btn btn-solid">Agende um show</a>
@@ -138,6 +140,81 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- AGENDA: um <article class="show"> por show. data-end = quando o show some do site (sozinho, via main.js).
+       Sem shows futuros, aparece o texto .agenda-empty. Pôsteres em assets/shows/. -->
+  <section class="section band-dark" id="agenda">
+    <div class="container">
+      <h2 class="kicker">Agenda</h2>
+      <div class="shows">
+        <article class="show" data-end="2026-12-20T04:00:00-03:00">
+          <a class="show-poster" href="https://www.instagram.com/p/DgjJbkaABER/" target="_blank" rel="noopener" aria-label="Ver o pôster no Instagram">
+            <img src="assets/shows/2026-12-19-admiravel-noite.jpg" width="720" height="900" loading="lazy"
+              alt="Pôster da Admirável Noite: Piteira e Call The Cat Cave, 19/12 no O Baixo Centro (Haoma)">
+          </a>
+          <div class="show-body">
+            <p class="show-date"><b>19</b> dez · sábado</p>
+            <h3 class="show-title">Admirável Noite</h3>
+            <p class="show-with">Piteira + <b>Call The Cat Cave</b> — uma noite de fim de ano pra cantar e dançar.</p>
+            <ul class="show-info">
+              <li>📍 <b>O Baixo Centro (Haoma)</b> · Av. Hercílio Luz, 455 – Centro, Florianópolis</li>
+              <li>🕗 <b>Abertura 20h</b> · bandas a partir das 22h30</li>
+              <li>🎟️ <b>R$ 15 antecipado</b> · R$ 20 na porta</li>
+              <li>🔞 Proibido para menores de 18 · leve documento com foto</li>
+            </ul>
+            <div class="show-actions">
+              <a class="btn btn-solid" href="https://cheers.com.br/evento/adiravel-noite-38679" target="_blank" rel="noopener">Comprar ingresso</a>
+              <a class="show-link" href="https://www.google.com/maps/search/?api=1&amp;query=O%20Baixo%20Centro%2C%20Av.%20Herc%C3%ADlio%20Luz%2C%20455%2C%20Florian%C3%B3polis" target="_blank" rel="noopener">Como chegar</a>
+              <a class="show-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Admir%C3%A1vel%20Noite%20%E2%80%94%20Piteira%20%2B%20Call%20The%20Cat%20Cave&amp;dates=20261219T230000Z/20261220T050000Z&amp;location=O%20Baixo%20Centro%20%28Haoma%29%2C%20Av.%20Herc%C3%ADlio%20Luz%2C%20455%20-%20Centro%2C%20Florian%C3%B3polis%20-%20SC&amp;details=Abertura%2020h%2C%20bandas%2022h30.%20Ingressos%3A%20https%3A%2F%2Fcheers.com.br%2Fevento%2Fadiravel-noite-38679" target="_blank" rel="noopener">Salvar na agenda</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="agenda-empty" hidden>
+        <p>Nenhum show aberto ao público marcado agora. Os últimos palcos foram <b>Haoma</b>, <b>Loud Fest</b>, <b>Bar do Castelo</b> e <b>Bro Cave</b> — e o próximo pode ser o seu evento.</p>
+        <a href="#contato" class="btn btn-solid btn-center" style="margin-top:20px;">Chamar pra tocar</a>
+      </div>
+    </div>
+    <script type="application/ld+json" data-end="2026-12-20T04:00:00-03:00">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicEvent",
+      "name": "Admirável Noite — Piteira + Call The Cat Cave",
+      "description": "Noite de fim de ano com Piteira (tributo a Pitty) e Call The Cat Cave (post-punk e new wave).",
+      "startDate": "2026-12-19T20:00:00-03:00",
+      "doorTime": "20:00:00-03:00",
+      "endDate": "2026-12-20T02:00:00-03:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "typicalAgeRange": "18-",
+      "image": ["https://piteiraoficial.com.br/assets/shows/2026-12-19-admiravel-noite.jpg"],
+      "location": {
+        "@type": "Place",
+        "name": "O Baixo Centro (Haoma)",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Hercílio Luz, 455 - Centro",
+          "addressLocality": "Florianópolis",
+          "addressRegion": "SC",
+          "postalCode": "88020-000",
+          "addressCountry": "BR"
+        }
+      },
+      "performer": [
+        { "@type": "MusicGroup", "@id": "https://piteiraoficial.com.br/#banda", "name": "Piteira" },
+        { "@type": "MusicGroup", "name": "Call The Cat Cave" }
+      ],
+      "organizer": { "@type": "MusicGroup", "name": "Piteira", "url": "https://piteiraoficial.com.br/" },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://cheers.com.br/evento/adiravel-noite-38679",
+        "price": "15.00",
+        "priceCurrency": "BRL",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
   </section>
 
   <section class="section band-purple" id="banda">

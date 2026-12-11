@@ -36,7 +36,7 @@
   .print-btn:hover{ background:#8cfa8c; }
   .print-btn:disabled{ cursor:progress; opacity:.8; }
   @media (max-width:560px){ body{ padding-bottom:72px; } .print-btn{ bottom:12px; right:12px; padding:9px 13px; font-size:12px; } }
-  @media print{ body{ padding:0; } h2{ break-after:avoid; } .r-head{ break-inside:avoid; } table{ break-inside:avoid; } .photos a{ break-inside:avoid; } .print-btn{ display:none; } }
+  @media print{ body{ padding:0; } h2{ break-after:avoid; } .r-head{ break-inside:avoid; } table{ break-inside:avoid; } .photos a{ break-inside:avoid; } .print-btn{ display:none; } .page-break{ break-before:page; margin-top:0; } }
 </style>
 </head>
 <body>
@@ -72,7 +72,7 @@
   <p>Pacote com todas as versões da marca (colorida, positiva, negativa, quadrada e vetorial em PDF):</p>
   <p><a href="https://drive.google.com/drive/folders/1Kas-lKQs5Q3LlZN9pqvClRuhUVlf4Wjc" target="_blank" rel="noopener"><b>📁 Baixar pacote de logos (Google Drive)</b></a></p>
 
-  <h2>Fotos em alta resolução</h2>
+  <h2 class="page-break">Fotos em alta resolução</h2>
   <p class="hint">Clique na foto para abrir em alta (2000px) e salvar. Fotos liberadas para divulgação; crédito <b>@manufaverofoto</b> nas fotos do Haoma.</p>
   <div class="photos">
     <a href="assets/gallery/01-loudfest.jpg" target="_blank"><img src="assets/gallery/01-loudfest.jpg" alt="Piteira ao vivo no Loud Fest" loading="lazy"></a>

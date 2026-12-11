@@ -23,14 +23,14 @@ def numbadge(cx, cy, num):
     return (f'<circle cx="{cx}" cy="{cy}" r="13" fill="{GREEN}" stroke="{INK}" stroke-width="2"/>'
             f'<text x="{cx}" y="{cy+4.5}" text-anchor="middle" font-size="13" font-weight="bold" fill="{INK}">{num}</text>')
 
-def amp(x, y, label, num):
+def amp(x, y, label):
     w,h=84,58
     s=[f'<g>']
     s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PURPLE}" stroke="{INK}" stroke-width="2.5" rx="4"/>')
     for i in range(1,4):
         s.append(f'<line x1="{x+10}" y1="{y+h*i/4}" x2="{x+w-10}" y2="{y+h*i/4}" stroke="{INK}" stroke-width="1" opacity="0.35"/>')
     s.append(f'<text x="{x+w/2}" y="{y+h+16}" text-anchor="middle" font-size="12" font-weight="bold" fill="{CREAM}">{label}</text>')
-    s.append(numbadge(x+w-8, y-8, num))
+    s.append(f'<text x="{x+w/2}" y="{y+h+30}" text-anchor="middle" font-size="10" fill="{GREY}">amp opcional</text>')
     s.append('</g>')
     return "".join(s)
 
@@ -39,19 +39,21 @@ def micstand(cx, cy, label="", num=None):
     s.append(f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy+26}" stroke="{CREAM}" stroke-width="3"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="11" fill="{INK}" stroke="{CREAM}" stroke-width="3"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="{GREEN}"/>')
-    if label:
-        s.append(f'<text x="{cx}" y="{cy+45}" text-anchor="middle" font-size="11" font-weight="bold" fill="{CREAM}">{label}</text>')
+    for i, line in enumerate(label.split("\n") if label else []):
+        s.append(f'<text x="{cx}" y="{cy+45+i*13}" text-anchor="middle" font-size="11" font-weight="bold" fill="{CREAM}">{line}</text>')
     if num is not None:
         s.append(numbadge(cx+16, cy-14, num))
     s.append('</g>')
     return "".join(s)
 
-def musician(cx, cy, name, sub=""):
+def musician(cx, cy, name, sub="", num=None):
     s=[f'<g>']
     s.append(f'<circle cx="{cx}" cy="{cy}" r="30" fill="{PURPLE}"/>')
     s.append(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="12" font-weight="bold" fill="{INK}">{name}</text>')
     if sub:
         s.append(f'<text x="{cx}" y="{cy+48}" text-anchor="middle" font-size="11" fill="{GREY}">{sub}</text>')
+    if num is not None:
+        s.append(numbadge(cx+26, cy-24, num))
     s.append('</g>')
     return "".join(s)
 
@@ -83,22 +85,22 @@ y_front = STAGE_Y + 440   # mics
 
 content=[]
 # amps no fundo
-content.append(amp(cx_gsolo-42, y_back, "Guitarra Solo", 5))
-content.append(amp(cx_baixo-42, y_back, "Baixo", 7))
-content.append(amp(cx_gbase-42, y_back, "Guitarra Base", 6))
+content.append(amp(cx_gsolo-42, y_back, "Guitarra Solo"))
+content.append(amp(cx_baixo-42, y_back, "Baixo"))
+content.append(amp(cx_gbase-42, y_back, "Guitarra Base"))
 # bateria (centro, fundo)
 content.append(drumkit(cx_drums, y_back+30, 8))
 # músicos linha do meio
-content.append(musician(cx_gsolo, y_mid, "GUIT.", "solo"))
-content.append(musician(cx_baixo, y_mid, "BAIXO", ""))
-content.append(musician(cx_gbase, y_mid, "GUIT.", "base"))
+content.append(musician(cx_gsolo, y_mid, "GUIT.", "solo · pedaleira", 5))
+content.append(musician(cx_baixo, y_mid, "BAIXO", "direct box", 7))
+content.append(musician(cx_gbase, y_mid, "GUIT.", "base · pedaleira", 6))
 # vocal à frente, centro
 content.append(musician(cx_drums, y_mid+130, "VOCAL", "à frente do palco"))
 # mics (4): vocal + 3 backings (baixo não tem mic)
-content.append(micstand(cx_drums, y_front+10, "Mic vocal", 1))
+content.append(micstand(cx_drums, y_front+35, "Mic vocal", 1))
 content.append(micstand(cx_gsolo, y_front, "Backing — guit. solo", 2))
 content.append(micstand(cx_gbase, y_front, "Backing — guit. base", 3))
-content.append(micstand(cx_drums-115, y_back+6, "Backing — bateria", 4))
+content.append(micstand(cx_drums-122, y_back+6, "Backing\nbateria", 4))
 
 svg.extend(content)
 

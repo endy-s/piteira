@@ -22,6 +22,13 @@
   td{ border-bottom:1px solid #d9d2e0; padding:7px 10px; }
   td.n{ font-weight:700; color:#7a3fb0; text-align:center; width:34px; }
   tr:nth-child(even) td{ background:#f6f2fa; }
+  .facts{ display:grid; grid-template-columns:repeat(2,1fr); gap:4px 26px; font-size:13px; }
+  .facts div{ padding:5px 0; border-bottom:1px dashed #d9d2e0; }
+  .facts span{ color:#4a4356; }
+  .contact{ list-style:none; font-size:13px; }
+  .contact li{ padding:4px 0 4px 20px; position:relative; }
+  .contact li::before{ content:'▸'; color:#7a3fb0; position:absolute; left:0; font-weight:700; }
+  .contact a{ color:#7a3fb0; }
   .note{ font-size:13px; margin-top:14px; color:#3a3346; }
   .note b{ color:#1a1320; }
   .tag{ display:inline-block; background:#1a1320; color:#8cfa8c; font-size:12px; font-weight:700; padding:5px 11px; border-radius:5px; letter-spacing:1px; }
@@ -30,8 +37,8 @@
     border:none; font-family:'Inter',system-ui,sans-serif; font-weight:700; font-size:13px; letter-spacing:1px;
     padding:11px 18px; border-radius:8px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); }
   .print-btn:hover{ background:#8cfa8c; }
-  @media (max-width:560px){ body{ padding-bottom:72px; } .print-btn{ bottom:12px; right:12px; padding:9px 13px; font-size:12px; } }
-  @media print{ body{ padding:0; } h2{ break-after:avoid; } .r-head{ break-inside:avoid; } table{ break-inside:avoid; } .print-btn{ display:none; } }
+  @media (max-width:560px){ body{ padding-bottom:72px; } .facts{ grid-template-columns:1fr; } .print-btn{ bottom:12px; right:12px; padding:9px 13px; font-size:12px; } }
+  @media print{ body{ padding:0; } h2{ break-after:avoid; } .r-head{ break-inside:avoid; } table{ break-inside:avoid; } .print-btn{ display:none; } .page-break{ break-before:page; margin-top:0; } }
 </style>
 </head>
 <body>
@@ -44,12 +51,23 @@
   </div>
 
   <h1>Rider Técnico</h1>
-  <p>Banda de 5 integrantes (vocal, 2 guitarras, baixo e bateria). Operamos com amplificadores de palco ou em modo compacto (tudo em linha / DI) conforme a estrutura do local.</p>
+
+  <h2>Informações Gerais</h2>
+  <div class="facts">
+    <div><span>Formação:</span> 5 músicos</div>
+    <div><span>Estilo:</span> Rock brasileiro</div>
+    <div><span>Duração do show:</span> ±1h30</div>
+    <div><span>Passagem de som:</span> ±30 min</div>
+    <div><span>Montagem / desmontagem:</span> ±15 min cada</div>
+    <div><span>Canais de palco:</span> 8 (ver Input List)</div>
+  </div>
+  <p class="note"><span class="tag">⚡ MODO SEM AMPLIFICADOR</span><br>
+    Podemos rodar guitarras e baixo direto na mesa (DI), com <b>tudo em linha</b> — ideal para palcos menores ou monitoração via in-ear.</p>
 
   <h2>Mapa de Palco</h2>
   <div class="plot"><img src="assets/stageplot.svg" alt="Mapa de palco da Piteira"></div>
 
-  <h2>Input List</h2>
+  <h2 class="page-break">Input List</h2>
   <table>
     <tr><th>#</th><th>Fonte</th><th>Microfone / captação</th></tr>
     <tr><td class="n">1</td><td>Vocal (Fernanda)</td><td>Mic dinâmico c/ pedestal</td></tr>
@@ -62,8 +80,13 @@
     <tr><td class="n">8</td><td>Bateria (kit)</td><td>Kit de mics (bumbo, caixa, tons, OH)</td></tr>
   </table>
 
-  <p class="note"><span class="tag">⚡ MODO SEM AMPLIFICADOR</span><br>
-    Podemos rodar guitarras e baixo direto na mesa (DI), com <b>tudo em linha</b> — ideal para palcos menores ou monitoração via in-ear.</p>
+  <h2>Contato de Produção</h2>
+  <ul class="contact">
+    <li><b>Responsável:</b> Endy Silveira</li>
+    <li><b>WhatsApp:</b> <a href="https://wa.me/5548999030613" target="_blank" rel="noopener">+55 48 99903-0613</a></li>
+    <li><b>E-mail:</b> <a href="mailto:piteira.oficial@gmail.com">piteira.oficial@gmail.com</a></li>
+    <li><b>Instagram:</b> <a href="https://instagram.com/piteira.oficial" target="_blank" rel="noopener">@piteira.oficial</a></li>
+  </ul>
 
   <footer>Piteira · @piteira.oficial · linktr.ee/piteira.oficial</footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d24f9f512ce74a84840273cac8bf01c3"}'></script><!-- End Cloudflare Web Analytics -->
